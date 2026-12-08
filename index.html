@@ -388,9 +388,9 @@
     <div class="funds-grid">
       <div class="fund-card">
         <div style="color:var(--muted);font-weight:600">Company balance</div>
-        <!-- UPDATE: change the number and the date below -->
-        <div class="fund-total">10,564 <small>credits</small></div>
-        <div style="font-size:.88rem;color:var(--muted)">Last updated: 8 December 2026</div>
+        <!-- Live from Discord via BotGhost. The numbers below are only shown if the live balance can't load. -->
+        <div class="fund-total"><span id="funds-amount">10,564</span> <small>credits</small></div>
+        <div style="font-size:.88rem;color:var(--muted)">Last updated: <span id="funds-updated">8 December 2026</span></div>
         <a href="#discord" class="btn btn-amber" style="margin-top:20px">Donate credits</a>
       </div>
       <div class="fund-card">
@@ -457,6 +457,17 @@
 </footer>
 
 <script>
+  // Live funds balance. After setting up the Cloudflare Worker, paste its address here,
+  // e.g. "https://noves-funds.yourname.workers.dev/funds"
+  const FUNDS_URL = "";
+  if (FUNDS_URL) {
+    fetch(FUNDS_URL).then(r => r.json()).then(d => {
+      if (typeof d.amount !== 'number') return;
+      document.getElementById('funds-amount').textContent = d.amount.toLocaleString('en-GB');
+      if (d.updated) document.getElementById('funds-updated').textContent =
+        new Date(d.updated).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }).catch(() => {});
+  }
   // Bus photos: shows the picture if the file is in /images, otherwise a placeholder
   document.querySelectorAll('.photo[data-src]').forEach(el => {
     const img = new Image();
