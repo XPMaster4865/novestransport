@@ -114,3 +114,4 @@ th{color:var(--muted);font-weight:700}
 .routes .row{break-inside:avoid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;align-items:center}
 .routes .row p{font-size:1rem;color:var(--text,#fff)}
 @media (max-width:640px){.routes .row p{font-size:.92rem}}
+.fleet .crop.tall img{top:-68%}
