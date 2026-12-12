@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Portal – Noves Transport</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="./" class="logo">Noves <span>Transport</span></a>
+    <nav><a href="./" style="margin-left:12px">← Site</a></nav>
+  </div>
+</header>
+
+<section class="portal">
+  <div class="wrap">
+    <h2>Staff <span>portal</span></h2>
+
+    <p id="loading" class="soon">Loading…</p>
+
+    <!-- Not logged in -->
+    <div id="login" class="hidden">
+      <p>Log in with your Discord account. You need a Noves staff role to get in.</p>
+      <p id="login-error" class="msg err"></p>
+      <p style="margin-top:20px"><a href="api/auth/login" class="btn">Login with Discord</a></p>
+    </div>
+
+    <!-- Logged in, not staff -->
+    <div id="denied" class="hidden">
+      <div class="card">
+        <div class="me"><img id="d-avatar" alt=""><div><div class="name" id="d-name"></div></div></div>
+      </div>
+      <p class="soon">Staff only</p>
+      <p id="d-reason" style="margin-top:8px"></p>
+      <p style="margin-top:20px"><a href="api/auth/logout" class="btn outline">Log out</a></p>
+    </div>
+
+    <!-- Staff -->
+    <div id="staff" class="hidden">
+      <div class="card me">
+        <img id="s-avatar" alt="">
+        <div style="flex:1">
+          <div class="name" id="s-name"></div>
+          <div class="tags" id="s-roles"></div>
+        </div>
+        <a href="api/auth/logout" class="btn outline">Log out</a>
+      </div>
+
+      <div class="card">
+        <h3>Company funds</h3>
+        <form class="form" id="funds-form">
+          <label>Balance in credits
+            <input type="number" id="funds-amount" min="0" step="1" required>
+          </label>
+          <button class="btn" type="submit">Save balance</button>
+          <div class="msg" id="funds-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Driver of the week</h3>
+        <form class="form" id="dotw-form">
+          <label>Driver's name
+            <input id="dotw-name" maxlength="60" placeholder="Leave empty to show Coming soon">
+          </label>
+          <label>Why they won (optional)
+            <textarea id="dotw-note" rows="3" maxlength="300"></textarea>
+          </label>
+          <button class="btn" type="submit">Save driver of the week</button>
+          <div class="msg" id="dotw-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Members who have logged in</h3>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Name</th><th>Roles</th><th>Last login</th></tr></thead>
+            <tbody id="members"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const show = id => { ['loading', 'login', 'denied', 'staff'].forEach(x => $(x).classList.toggle('hidden', x !== id)); };
+  const when = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const avatar = (img, url) => { img.src = url || 'https://cdn.discordapp.com/embed/avatars/0.png'; };
+
+  const errors = {
+    cancelled: 'Login was cancelled.',
+    state: 'Login expired – please try again.',
+    token: 'Discord login failed – please try again.',
+    setup: 'The login isn\'t fully set up yet (missing secrets in Cloudflare).',
+    server: 'Something went wrong – please try again.',
+  };
+  const err = new URLSearchParams(location.search).get('error');
+  if (err) $('login-error').textContent = errors[err] || 'Login failed.';
+
+  async function post(url, body) {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Could not save');
+    return d;
+  }
+  function say(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+  async function loadMembers() {
+    const r = await fetch('api/members');
+    if (!r.ok) return;
+    const { members } = await r.json();
+    const body = $('members');
+    body.innerHTML = '';
+    for (const m of members) {
+      const tr = document.createElement('tr');
+      const cells = [
+        `${m.name} (@${m.username})${m.inServer ? '' : ' – not in server'}`,
+        m.roles.length ? m.roles.join(', ') : (m.staff ? 'Allowed' : '–'),
+        when(m.lastLogin),
+      ];
+      for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.append(td); }
+      body.append(tr);
+    }
+  }
+
+  async function start() {
+    let me;
+    try {
+      me = await (await fetch('api/me')).json();
+    } catch {
+      show('login');
+      if (!err) $('login-error').textContent = 'Staff login only works on the Cloudflare version of the site.';
+      return;
+    }
+    if (!me.loggedIn) return show('login');
+
+    if (!me.staff) {
+      avatar($('d-avatar'), me.avatar);
+      $('d-name').textContent = me.name;
+      $('d-reason').textContent = me.inServer
+        ? 'You\'re in the Noves server but don\'t have a staff role.'
+        : 'You\'re not in the Noves Discord server.';
+      return show('denied');
+    }
+
+    avatar($('s-avatar'), me.avatar);
+    $('s-name').textContent = me.name;
+    for (const role of (me.roles.length ? me.roles : ['Allowed'])) {
+      const s = document.createElement('span'); s.textContent = role; $('s-roles').append(s);
+    }
+    show('staff');
+
+    fetch('api/funds').then(r => r.json()).then(d => { if (typeof d.amount === 'number') $('funds-amount').value = d.amount; });
+    fetch('api/dotw').then(r => r.json()).then(d => { if (d.name) { $('dotw-name').value = d.name; $('dotw-note').value = d.note || ''; } });
+    loadMembers();
+  }
+
+  $('funds-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const d = await post('api/funds', { amount: Number($('funds-amount').value) });
+      say($('funds-msg'), `Saved – ${d.amount.toLocaleString('en-GB')} credits`, true);
+    } catch (x) { say($('funds-msg'), x.message, false); }
+  });
+
+  $('dotw-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const d = await post('api/dotw', { name: $('dotw-name').value, note: $('dotw-note').value });
+      say($('dotw-msg'), d.cleared ? 'Cleared – the site shows Coming soon' : `Saved – ${d.name} is Driver of the Week`, true);
+    } catch (x) { say($('dotw-msg'), x.message, false); }
+  });
+
+  start();
+</script>
+</body>
+</html>
