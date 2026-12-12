@@ -82,6 +82,13 @@
   .balance small{font-size:1.2rem;color:var(--cyan)}
   .updated{font-size:.85rem;color:var(--muted);margin:8px 0 18px}
 
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .gallery a{display:block;text-decoration:none;color:var(--muted);font-size:.8rem}
+  .gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .gallery a:hover img{outline:2px solid var(--cyan)}
+  .gallery span{display:block;padding:6px 0 0}
+  @media (max-width:400px){.gallery{grid-template-columns:1fr}}
+
   footer{padding:28px 0;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
@@ -143,7 +150,15 @@
 <section id="photos">
   <div class="wrap">
     <h2>Bus <span>photos</span></h2>
-    <p class="soon">Coming soon</p>
+    <div class="gallery">
+      <a href="images/bus-1.webp" target="_blank"><img src="images/bus-1.webp" alt="Two Noves double deckers parked in Croydon" loading="lazy"><span>BX08 QUB</span></a>
+      <a href="images/bus-2.webp" target="_blank"><img src="images/bus-2.webp" alt="Noves double decker and single decker at the fuel station" loading="lazy"><span>LX58 RHS &amp; SN09 GBL</span></a>
+      <a href="images/bus-3.webp" target="_blank"><img src="images/bus-3.webp" alt="Noves single decker on tram replacement" loading="lazy"><span>HF05 AJY · Tram replacement</span></a>
+      <a href="images/bus-4.webp" target="_blank"><img src="images/bus-4.webp" alt="Two Noves single deckers in Croydon" loading="lazy"><span>KX13 EHG &amp; SN65 AYH</span></a>
+      <a href="images/bus-5.webp" target="_blank"><img src="images/bus-5.webp" alt="Noves double decker at the depot" loading="lazy"><span>BX08 QUB</span></a>
+      <a href="images/bus-6.webp" target="_blank"><img src="images/bus-6.webp" alt="Noves single decker on route 3" loading="lazy"><span>BU13 LDN · Route 3</span></a>
+      <a href="images/bus-7.png" target="_blank"><img src="images/bus-7.png" alt="Noves double decker at night" loading="lazy"><span>WH65 WFG</span></a>
+    </div>
   </div>
 </section>
 
