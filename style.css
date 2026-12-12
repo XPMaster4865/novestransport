@@ -102,3 +102,15 @@ table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-weight:700}
 .hidden{display:none}
+
+/* Fleet – shows just the bus from the in-game garage screenshot */
+.fleet figure{margin:0}
+.fleet .crop{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.fleet .crop img{position:absolute;width:250%;max-width:none;left:-87.5%;top:-80%}
+.fleet figcaption{padding:6px 0 0;font-style:italic;font-weight:800;text-transform:uppercase;font-size:.95rem}
+
+/* Routes */
+.routes{columns:2 420px;column-gap:40px}
+.routes .row{break-inside:avoid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;align-items:center}
+.routes .row p{font-size:1rem;color:var(--text,#fff)}
+@media (max-width:640px){.routes .row p{font-size:.92rem}}
