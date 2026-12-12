@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet – Noves Transport</title>
+<meta name="description" content="Noves Transport – a Roblox bus company in Croydon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">Noves <span>Transport</span></a>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="routes.html">Routes</a></li>
+        <li><a href="fleet.html" class="here">Fleet</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="index.html#driver">Driver of the Week</a></li>
+        <li><a href="index.html#staff">Staff</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="index.html#funds">Funds</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="fleet">
+  <div class="wrap">
+    <p class="back"><a href="index.html">← Back to home</a></p>
+    <h2>Our <span>fleet</span></h2>
+    <div class="gallery fleet">
+      <figure><div class="crop"><img src="images/fleet/enviro400-scania.webp" alt="Enviro400 Scania double decker" loading="lazy"></div><figcaption>Enviro400 Scania</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/omnicity.webp" alt="Omnicity double decker" loading="lazy"></div><figcaption>Omnicity</figcaption></figure>
+      <figure><div class="crop tall"><img src="images/fleet/gemini-open-top.webp" alt="Gemini open top double decker" loading="lazy"></div><figcaption>Gemini Open Top</figcaption></figure>
+      <figure><div class="crop tall"><img src="images/fleet/rl-olympian.webp" alt="RL Olympian double decker" loading="lazy"></div><figcaption>RL Olympian</figcaption></figure>
+      <figure><div class="crop tall"><img src="images/fleet/alx400-trident.webp" alt="ALX400 Trident double decker" loading="lazy"></div><figcaption>ALX400 Trident</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/eclipse2.webp" alt="Eclipse 2 single decker" loading="lazy"></div><figcaption>Eclipse 2</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/streetlite.webp" alt="Streetlite single decker" loading="lazy"></div><figcaption>Streetlite</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/enviro200-dart.webp" alt="Enviro200 Dart single decker" loading="lazy"></div><figcaption>Enviro200 Dart</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/versa.webp" alt="Versa single decker" loading="lazy"></div><figcaption>Versa</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/streetvibe.webp" alt="StreetVibe midibus" loading="lazy"></div><figcaption>StreetVibe</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/cadet.webp" alt="Cadet single decker" loading="lazy"></div><figcaption>Cadet</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/enviro200-mmc.webp" alt="Enviro200 MMC single decker" loading="lazy"></div><figcaption>Enviro200 MMC</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/fusion.webp" alt="Fusion articulated bus" loading="lazy"></div><figcaption>Fusion</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/solo-sr.webp" alt="Solo SR midibus" loading="lazy"></div><figcaption>Solo SR</figcaption></figure>
+      <figure><div class="crop"><img src="images/fleet/strata.webp" alt="Strata minibus" loading="lazy"></div><figcaption>Strata</figcaption></figure>
+    </div>
+    <p style="margin-top:20px">Also in the fleet: Eclipse 1.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noves Transport · Your Journey, Our Priority</span>
+    <a href="portal.html">Staff login</a>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));</script>
+</body>
+</html>

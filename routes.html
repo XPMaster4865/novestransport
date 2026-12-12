@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routes – Noves Transport</title>
+<meta name="description" content="Noves Transport – a Roblox bus company in Croydon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">Noves <span>Transport</span></a>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="routes.html" class="here">Routes</a></li>
+        <li><a href="fleet.html">Fleet</a></li>
+        <li><a href="photos.html">Photos</a></li>
+        <li><a href="index.html#driver">Driver of the Week</a></li>
+        <li><a href="index.html#staff">Staff</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="index.html#funds">Funds</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="routes">
+  <div class="wrap">
+    <p class="back"><a href="index.html">← Back to home</a></p>
+    <h2>Our <span>routes</span></h2>
+    <div class="routes">
+      <div class="row route"><div class="key">2</div><p>Fairfield Halls – West Croydon</p></div>
+      <div class="row route"><div class="key">4</div><p>Mitcham Common – Beddington</p></div>
+      <div class="row route"><div class="key">5</div><p>Coombe Road – West Croydon</p></div>
+      <div class="row route"><div class="key">6</div><p>East Croydon – Thornton Heath High Street</p></div>
+      <div class="row route"><div class="key">7</div><p>East Croydon – Shirley</p></div>
+      <div class="row route"><div class="key">8</div><p>Coombe Lane – West Croydon</p></div>
+      <div class="row route"><div class="key">9</div><p>Selhurst Park – South Croydon South End</p></div>
+      <div class="row route"><div class="key">13</div><p>Fairfield Halls – Beddington</p></div>
+      <div class="row route"><div class="key">14</div><p>Mitcham Common – South Croydon Bus Garage</p></div>
+      <div class="row route"><div class="key">15</div><p>Coombe Lane – Woodside Green</p></div>
+      <div class="row route"><div class="key">23</div><p>Norwood Junction (East) – Mitcham Common</p></div>
+      <div class="row route"><div class="key">24</div><p>Selhurst Park – Selhurst Station</p></div>
+      <div class="row route"><div class="key">25</div><p>Selhurst Towpath Way – Woodside Green</p></div>
+      <div class="row route"><div class="key">26</div><p>Lombard Roundabout – Therapia Lane</p></div>
+      <div class="row route"><div class="key">27</div><p>West Croydon – Thornton Heath Pond</p></div>
+      <div class="row route"><div class="key">28</div><p>Parchmore Road – Thornton Heath Pond</p></div>
+      <div class="row route"><div class="key">29</div><p>Norwood Junction (East) – Thornton Heath High Street</p></div>
+      <div class="row route"><div class="key">30</div><p>South Croydon Bus Garage – Fairfield Halls</p></div>
+      <div class="row route"><div class="key">31</div><p>Therapia Lane – Woodside Green</p></div>
+      <div class="row route"><div class="key">32</div><p>Selhurst Park – Woodside Green</p></div>
+      <div class="row route"><div class="key">33</div><p>Coombe Lane – Shirley</p></div>
+      <div class="row route"><div class="key">64A</div><p>Elmers End – Elmers End Superstore</p></div>
+      <div class="row route"><div class="key">NHS</div><p>Croydon Hospital – West Croydon</p></div>
+      <div class="row route"><div class="key">P&amp;R</div><p>Selhurst Park – Woodside Green</p></div>
+      <div class="row route"><div class="key">TN1</div><p>West Croydon – Elmers End</p></div>
+      <div class="row route"><div class="key">TN2</div><p>West Croydon – Elmers End</p></div>
+      <div class="row route"><div class="key">TN3</div><p>Coombe Lane – Therapia Lane</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noves Transport · Your Journey, Our Priority</span>
+    <a href="portal.html">Staff login</a>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));</script>
+</body>
+</html>

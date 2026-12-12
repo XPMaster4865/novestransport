@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus photos – Noves Transport</title>
+<meta name="description" content="Noves Transport – a Roblox bus company in Croydon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">Noves <span>Transport</span></a>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('open')">Menu</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="routes.html">Routes</a></li>
+        <li><a href="fleet.html">Fleet</a></li>
+        <li><a href="photos.html" class="here">Photos</a></li>
+        <li><a href="index.html#driver">Driver of the Week</a></li>
+        <li><a href="index.html#staff">Staff</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="index.html#funds">Funds</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="photos">
+  <div class="wrap">
+    <p class="back"><a href="index.html">← Back to home</a></p>
+    <h2>Bus <span>photos</span></h2>
+    <div class="gallery">
+      <a href="images/bus-1.webp" target="_blank"><img src="images/bus-1.webp" alt="Two Noves double deckers parked in Croydon" loading="lazy"></a>
+      <a href="images/bus-2.webp" target="_blank"><img src="images/bus-2.webp" alt="Noves double decker and single decker at the fuel station" loading="lazy"></a>
+      <a href="images/bus-3.webp" target="_blank"><img src="images/bus-3.webp" alt="Noves single decker on tram replacement" loading="lazy"><span>Tram replacement</span></a>
+      <a href="images/bus-4.webp" target="_blank"><img src="images/bus-4.webp" alt="Two Noves single deckers in Croydon" loading="lazy"></a>
+      <a href="images/bus-5.webp" target="_blank"><img src="images/bus-5.webp" alt="Noves double decker at the depot" loading="lazy"></a>
+      <a href="images/bus-6.webp" target="_blank"><img src="images/bus-6.webp" alt="Noves single decker on route 3" loading="lazy"><span>Route 3</span></a>
+      <a href="images/bus-7.png" target="_blank"><img src="images/bus-7.png" alt="Noves double decker at night" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noves Transport · Your Journey, Our Priority</span>
+    <a href="portal.html">Staff login</a>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));</script>
+</body>
+</html>

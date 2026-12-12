@@ -115,3 +115,9 @@ th{color:var(--muted);font-weight:700}
 .routes .row p{font-size:1rem;color:var(--text,#fff)}
 @media (max-width:640px){.routes .row p{font-size:.92rem}}
 .fleet .crop.tall img{top:-68%}
+
+/* See more buttons and sub pages */
+.more{margin:28px 0 0}
+.back{margin:0 0 18px;font-size:.9rem}
+.back a{color:var(--cyan);text-decoration:none}
+nav a.here{color:var(--cyan)}
