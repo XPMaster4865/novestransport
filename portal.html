@@ -105,6 +105,17 @@
         </div>
 
         <div class="card">
+          <h3>Partners</h3>
+          <p style="font-size:.85rem;margin-bottom:12px">Add each partner's name. A logo is optional.</p>
+          <div class="ed-list" id="partners-ed"></div>
+          <div class="ed-actions">
+            <button class="btn outline" type="button" id="partner-add">+ Add partner</button>
+            <button class="btn" type="button" data-save="partners">Save partners</button>
+          </div>
+          <div class="msg" id="partners-msg"></div>
+        </div>
+
+        <div class="card">
           <h3>Routes</h3>
           <div class="ed-list" id="routes-ed"></div>
           <div class="ed-actions">
@@ -275,6 +286,29 @@
     ])));
   }
 
+  function drawPartners() {
+    $('partners-ed').replaceChildren(...content.partners.map((pt, i) => {
+      const file = make('input', { type: 'file', accept: 'image/*', hidden: '', onchange: async e => {
+        const f = e.target.files[0]; e.target.value = '';
+        if (!f) return;
+        say($('partners-msg'), 'Uploading logo…', true);
+        try { pt.logo = await upload(f, 600); drawPartners(); say($('partners-msg'), 'Logo added – press Save partners', true); }
+        catch (x) { say($('partners-msg'), x.message, false); }
+      } });
+      return make('div', { class: 'ed-row photo-row' }, [
+        pt.logo ? make('img', { src: pt.logo, alt: '', class: 'ed-thumb ed-logo' }) : make('div', { class: 'ed-thumb ed-nologo', text: 'No logo' }),
+        make('div', { class: 'ed-fields' }, [
+          make('input', { value: pt.name, placeholder: 'Partner name', maxlength: 60, 'aria-label': 'Partner name', oninput: e => pt.name = e.target.value }),
+          make('div', { class: 'ed-inline' }, [
+            make('label', { class: 'ed-link' }, [pt.logo ? 'Change logo' : '+ Add logo', file]),
+            ...(pt.logo ? [make('button', { type: 'button', class: 'ed-link', text: 'Remove logo', onclick: () => { pt.logo = ''; drawPartners(); } })] : []),
+          ]),
+        ]),
+        ...moveBtns(content.partners, i, drawPartners),
+      ]);
+    }));
+  }
+
   function drawFleet() {
     $('fleet-ed').replaceChildren(...content.fleet.map((b, i) => make('div', { class: 'ed-row photo-row' }, [
       make('img', { src: b.src, alt: '', class: 'ed-thumb' }),
@@ -297,10 +331,10 @@
     ])));
   }
 
-  // Shrinks a photo in the browser (max 1600px wide, WebP or JPG) and uploads it.
-  async function upload(file) {
+  // Shrinks a photo in the browser (max 1600px wide by default, WebP or JPG) and uploads it.
+  async function upload(file, maxW = 1600) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / bmp.width);
+    const scale = Math.min(1, maxW / bmp.width);
     const c = document.createElement('canvas');
     c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
@@ -340,6 +374,7 @@
       if (section === 'fleet') drawFleet();
       if (section === 'photos') drawPhotos();
       if (section === 'staff') drawStaff();
+      if (section === 'partners') drawPartners();
       say(msg, 'Saved – the website is updated', true);
     } catch (x) { say(msg, x.message, false); }
   }
@@ -347,7 +382,12 @@
   async function startEditor() {
     content = await (await fetch('api/content')).json();
     $('about-input').value = content.about.join('\n\n');
-    drawStaff(); drawRoutes(); drawFleet(); drawPhotos();
+    drawStaff(); drawPartners(); drawRoutes(); drawFleet(); drawPhotos();
+    $('partner-add').addEventListener('click', () => {
+      content.partners.push({ name: '', logo: '' });
+      drawPartners();
+      $('partners-ed').lastElementChild.querySelector('input').focus();
+    });
     $('role-add').addEventListener('click', () => {
       content.staff.push({ group: content.staff.at(-1)?.group || 'Staff', role: '', desc: '', people: [] });
       drawStaff();

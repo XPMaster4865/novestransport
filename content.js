@@ -7,6 +7,7 @@
     fleet: document.getElementById('fleet-list'),
     photos: document.getElementById('photos-list'),
     staff: document.getElementById('staff-list'),
+    partners: document.getElementById('partners-list'),
   };
   if (!Object.values(lists).some(Boolean)) return;
 
@@ -47,6 +48,14 @@
         const kids = [el('img', { src: p.src, alt: p.alt || p.caption || 'Noves bus photo', loading: 'lazy' })];
         if (p.caption) kids.push(el('span', { text: p.caption }));
         return el('a', { href: p.src, target: '_blank' }, kids);
+      }));
+    },
+    partners(box, list) {
+      box.replaceChildren(...list.map(p => {
+        const kids = [];
+        if (p.logo && okSrc(p.logo)) kids.push(el('img', { src: p.logo, alt: '', loading: 'lazy' }));
+        kids.push(el('span', { text: p.name }));
+        return el('div', p.logo ? { class: 'has-logo' } : {}, kids);
       }));
     },
     staff(box, roles) {
