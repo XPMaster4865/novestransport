@@ -164,9 +164,19 @@ body.lb-open{overflow:hidden}
 /* Logo */
 .logo{display:inline-flex;align-items:center;gap:10px}
 .logo img{width:40px;height:40px;border-radius:50%;display:block}
-.hero .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.hero{padding:clamp(20px,5vh,64px) 0 72px}
+.hero .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .hero-text{min-width:0}
-.hero-poster{width:min(720px,100%);height:auto;display:block;box-shadow:0 0 0 2px rgba(0,127,135,.6),0 20px 60px rgba(0,0,0,.6)}
+/* Poster shrinks on short screens so the title and both buttons still fit without scrolling */
+.hero-poster{width:clamp(200px,calc((100svh - var(--hero-rest)) * 1.79),min(560px,100%));height:auto;display:block;box-shadow:0 0 0 2px rgba(0,127,135,.6),0 14px 40px rgba(0,0,0,.6)}
+.hero{--hero-rest:500px}
+@media (max-width:640px){
+  .hero{--hero-rest:420px}
+  .hero h1{font-size:2.3rem}
+  .slogan{font-size:1.3rem;margin:4px 0 12px}
+  .hero p{font-size:.95rem;margin-bottom:18px}
+  .hero .btn{padding:11px 18px;font-size:.82rem}
+}
 .socials{margin-top:28px;max-width:560px}
 .socials a{color:var(--cyan);text-decoration:none}
 .socials a:hover{text-decoration:underline}
