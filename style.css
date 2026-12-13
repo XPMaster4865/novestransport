@@ -58,9 +58,9 @@ nav a:hover{color:var(--cyan)}
 .group{margin-top:36px}
 .group:first-of-type{margin-top:0}
 .group h3.title{font-size:1rem;color:var(--muted);margin-bottom:10px;letter-spacing:.04em}
-.staff .row{grid-template-columns:220px 1fr}
+.staff .row{grid-template-columns:330px 1fr}
 .staff .row .key{font-size:1.05rem}
-.who{display:block;font-style:normal;font-weight:600;font-size:.85rem;color:#fff;text-transform:none;margin-top:4px}
+.who{display:block;white-space:nowrap;font-style:normal;font-weight:600;font-size:.85rem;color:#fff;text-transform:none;margin-top:4px}
 .who em{color:var(--muted);font-style:normal}
 @media (max-width:640px){.row,.staff .row{grid-template-columns:1fr;gap:4px}}
 
