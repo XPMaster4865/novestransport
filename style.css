@@ -148,3 +148,15 @@ nav a.here{color:var(--cyan)}
 .ed-desc{padding:8px 10px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.85rem}
 .ed-person{padding-left:16px}
 .ed-link{justify-self:start;background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;font-size:.85rem;padding:4px 0}
+
+/* Click-to-zoom for fleet and bus photos */
+.gallery img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(3,8,14,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lb-fig{margin:0;width:min(1400px,100%,calc((100vh - 130px) * 16 / 9))}
+.lb-pic>img{display:block;width:100%;max-height:calc(100vh - 130px);object-fit:contain;margin:0 auto}
+.lb-pic>.crop{width:100%}
+.lb-cap{margin-top:10px;text-align:center;font-style:italic;font-weight:800;text-transform:uppercase;color:#fff}
+.lb-close{position:fixed;top:12px;right:14px;width:42px;height:42px;border:2px solid #fff;background:none;color:#fff;font-size:1.2rem;cursor:pointer}
+.lb-close:hover{background:#fff;color:#06121b}
+body.lb-open{overflow:hidden}
