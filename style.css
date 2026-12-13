@@ -64,9 +64,9 @@ nav a:hover{color:var(--cyan)}
 .who em{color:var(--muted);font-style:normal}
 @media (max-width:640px){.row,.staff .row{grid-template-columns:1fr;gap:4px}}
 
-.partners{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:24px}
-.partners div{padding:22px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-style:italic;font-weight:900;text-transform:uppercase;font-size:1.05rem}
-@media (max-width:640px){.partners{grid-template-columns:1fr 1fr}}
+.partners{border-top:1px solid var(--line);margin-bottom:24px}
+.partners>div{display:flex;align-items:center;gap:32px;padding:22px 0;border-bottom:1px solid var(--line);font-style:italic;font-weight:900;text-transform:uppercase;font-size:1.4rem}
+@media (max-width:640px){.partners>div{gap:18px;font-size:1.1rem}}
 
 .balance{font-style:italic;font-weight:900;font-size:clamp(3rem,10vw,5rem);line-height:1;color:#fff}
 .balance small{font-size:1.2rem;color:var(--cyan)}
@@ -180,7 +180,8 @@ body.lb-open{overflow:hidden}
 .socials{margin-top:28px;max-width:560px}
 .socials a{color:var(--cyan);text-decoration:none}
 .socials a:hover{text-decoration:underline}
-.partners img{display:block;height:56px;width:auto;max-width:100%;object-fit:contain;margin-bottom:12px}
+.partners img,.partners .logo-gap{flex:none;display:block;width:220px;height:110px;object-fit:contain;object-position:left center}
 .ed-logo{object-fit:contain;padding:6px}
 .ed-nologo{display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--muted);border:1px dashed var(--line);background:none}
 .ed-inline{display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:640px){.partners img,.partners .logo-gap{width:120px;height:72px}}

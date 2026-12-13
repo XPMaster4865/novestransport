@@ -51,9 +51,12 @@
       }));
     },
     partners(box, list) {
+      // If any partner has a logo, leave a gap for the others so all names line up.
+      const anyLogo = list.some(p => p.logo && okSrc(p.logo));
       box.replaceChildren(...list.map(p => {
         const kids = [];
         if (p.logo && okSrc(p.logo)) kids.push(el('img', { src: p.logo, alt: '', loading: 'lazy' }));
+        else if (anyLogo) kids.push(el('span', { class: 'logo-gap' }));
         kids.push(el('span', { text: p.name }));
         return el('div', p.logo ? { class: 'has-logo' } : {}, kids);
       }));
