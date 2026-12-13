@@ -35,7 +35,7 @@
   <div class="wrap">
     <p class="back"><a href="index.html">← Back to home</a></p>
     <h2>Bus <span>photos</span></h2>
-    <div class="gallery">
+    <div class="gallery" id="photos-list">
       <a href="images/bus-1.webp" target="_blank"><img src="images/bus-1.webp" alt="Two Noves double deckers parked in Croydon" loading="lazy"></a>
       <a href="images/bus-2.webp" target="_blank"><img src="images/bus-2.webp" alt="Noves double decker and single decker at the fuel station" loading="lazy"></a>
       <a href="images/bus-3.webp" target="_blank"><img src="images/bus-3.webp" alt="Noves single decker on tram replacement" loading="lazy"><span>Tram replacement</span></a>
@@ -55,5 +55,6 @@
 </footer>
 
 <script>document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));</script>
+<script src="content.js"></script>
 </body>
 </html>

@@ -44,15 +44,17 @@
 <section id="about">
   <div class="wrap">
     <h2>About <span>us</span></h2>
-    <p>Noves Transport is a growing Roblox bus company. We're into realistic driving, custom liveries, route runs and community projects for anyone who likes bus games.</p>
-    <p>New driver, livery designer, or just here to hang out – there's a spot for you. We keep things fun but organised, run regular in-game events and convoys, hold competitions, and keep adding new routes.</p>
+    <div id="about-text">
+      <p>Noves Transport is a growing Roblox bus company. We're into realistic driving, custom liveries, route runs and community projects for anyone who likes bus games.</p>
+      <p>New driver, livery designer, or just here to hang out – there's a spot for you. We keep things fun but organised, run regular in-game events and convoys, hold competitions, and keep adding new routes.</p>
+    </div>
   </div>
 </section>
 
 <section id="routes">
   <div class="wrap">
     <h2>Our <span>routes</span></h2>
-    <div class="routes">
+    <div class="routes" id="routes-list" data-limit="8">
       <div class="row route"><div class="key">2</div><p>Fairfield Halls – West Croydon</p></div>
       <div class="row route"><div class="key">4</div><p>Mitcham Common – Beddington</p></div>
       <div class="row route"><div class="key">5</div><p>Coombe Road – West Croydon</p></div>
@@ -69,7 +71,7 @@
 <section id="fleet">
   <div class="wrap">
     <h2>Our <span>fleet</span></h2>
-    <div class="gallery fleet">
+    <div class="gallery fleet" id="fleet-list" data-limit="6">
       <figure><div class="crop"><img src="images/fleet/enviro400-scania.webp" alt="Enviro400 Scania double decker" loading="lazy"></div><figcaption>Enviro400 Scania</figcaption></figure>
       <figure><div class="crop"><img src="images/fleet/omnicity.webp" alt="Omnicity double decker" loading="lazy"></div><figcaption>Omnicity</figcaption></figure>
       <figure><div class="crop tall"><img src="images/fleet/gemini-open-top.webp" alt="Gemini open top double decker" loading="lazy"></div><figcaption>Gemini Open Top</figcaption></figure>
@@ -84,7 +86,7 @@
 <section id="photos">
   <div class="wrap">
     <h2>Bus <span>photos</span></h2>
-    <div class="gallery">
+    <div class="gallery" id="photos-list" data-limit="3">
       <a href="images/bus-1.webp" target="_blank"><img src="images/bus-1.webp" alt="Two Noves double deckers parked in Croydon" loading="lazy"></a>
       <a href="images/bus-2.webp" target="_blank"><img src="images/bus-2.webp" alt="Noves double decker and single decker at the fuel station" loading="lazy"></a>
       <a href="images/bus-3.webp" target="_blank"><img src="images/bus-3.webp" alt="Noves single decker on tram replacement" loading="lazy"><span>Tram replacement</span></a>
@@ -103,13 +105,13 @@
 <section id="staff" class="staff">
   <div class="wrap">
     <h2>Our <span>staff</span></h2>
-
+    <div id="staff-list">
     <div class="group">
       <h3 class="title">Management</h3>
       <div class="list">
         <div class="row"><div class="key">Owner<span class="who">Noves <em>@croydonbus</em></span></div><p>Final say on every decision, permanent blacklist approvals and overall company direction.</p></div>
         <div class="row"><div class="key">Co-Owner<span class="who">Lucas <em>@lucasthegamer2011</em></span></div><p>Second in charge. Stands in for ownership and approves major company changes.</p></div>
-      </div>
+    </div>
     </div>
 
     <div class="group">
@@ -117,7 +119,7 @@
       <div class="list">
         <div class="row"><div class="key">Admin</div><p>Manages moderators, handles serious reports and makes server-wide decisions.</p></div>
         <div class="row"><div class="key">Mod</div><p>Keeps the Discord and Roblox roleplay running smoothly. Handles warnings and mutes.</p></div>
-      </div>
+    </div>
     </div>
 
     <div class="group">
@@ -127,14 +129,15 @@
         <div class="row"><div class="key">Livery Designer</div><p>Makes the custom liveries for our fleet.</p></div>
         <div class="row"><div class="key">Media</div><p>Runs our TikTok, Twitch and social media posts and adverts.</p></div>
         <div class="row"><div class="key">Staff Key</div><p>Trusted senior helper who helps management with the day-to-day running of the company.</p></div>
-      </div>
+    </div>
     </div>
 
     <div class="group">
       <h3 class="title">Community helpers</h3>
       <div class="list">
         <div class="row"><div class="key">Server Helper</div><p>Helps new members, answers simple questions and passes bigger issues up to the mods.</p></div>
-      </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -195,5 +198,6 @@
   }).catch(() => {});
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
 </script>
+<script src="content.js"></script>
 </body>
 </html>

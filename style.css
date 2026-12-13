@@ -121,3 +121,30 @@ th{color:var(--muted);font-weight:700}
 .back{margin:0 0 18px;font-size:.9rem}
 .back a{color:var(--cyan);text-decoration:none}
 nav a.here{color:var(--cyan)}
+.fleet .crop.whole img{position:static;width:100%;height:100%;object-fit:cover}
+
+/* Website editor in the staff portal */
+.ed-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-height:560px;overflow-y:auto;padding-right:4px}
+.ed-row{display:flex;gap:6px;align-items:center}
+.ed-row input,.ed-row select{min-width:0;padding:8px 10px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.9rem}
+.ed-row input:focus,.ed-row select:focus{outline:2px solid var(--cyan);border-color:transparent}
+.route-row input:nth-child(1){width:70px;flex:none}
+.route-row input:nth-child(2),.route-row input:nth-child(3){flex:1}
+.ed-thumb{width:120px;aspect-ratio:16/9;object-fit:cover;background:#000;flex:none}
+.ed-fields{flex:1;display:grid;gap:6px;min-width:0}
+.ed-btn{flex:none;width:34px;height:34px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font:inherit}
+.ed-btn:hover{border-color:var(--cyan)}
+.ed-btn.del:hover{border-color:#ff7b7b;color:#ff7b7b}
+.ed-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ed-actions .btn{border:0;cursor:pointer;font-family:inherit}
+@media (max-width:640px){
+  .route-row{flex-wrap:wrap}
+  .route-row input:nth-child(2),.route-row input:nth-child(3){flex:1 1 100%;order:2}
+  .ed-thumb{width:80px}
+}
+.ed-role{border:1px solid var(--line);padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.ed-role .ed-row input{flex:1}
+.ed-role .ed-role-name{font-weight:700}
+.ed-desc{padding:8px 10px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.85rem}
+.ed-person{padding-left:16px}
+.ed-link{justify-self:start;background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;font-size:.85rem;padding:4px 0}

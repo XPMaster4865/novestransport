@@ -35,7 +35,7 @@
   <div class="wrap">
     <p class="back"><a href="index.html">← Back to home</a></p>
     <h2>Our <span>fleet</span></h2>
-    <div class="gallery fleet">
+    <div class="gallery fleet" id="fleet-list">
       <figure><div class="crop"><img src="images/fleet/enviro400-scania.webp" alt="Enviro400 Scania double decker" loading="lazy"></div><figcaption>Enviro400 Scania</figcaption></figure>
       <figure><div class="crop"><img src="images/fleet/omnicity.webp" alt="Omnicity double decker" loading="lazy"></div><figcaption>Omnicity</figcaption></figure>
       <figure><div class="crop tall"><img src="images/fleet/gemini-open-top.webp" alt="Gemini open top double decker" loading="lazy"></div><figcaption>Gemini Open Top</figcaption></figure>
@@ -63,5 +63,6 @@
 </footer>
 
 <script>document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));</script>
+<script src="content.js"></script>
 </body>
 </html>

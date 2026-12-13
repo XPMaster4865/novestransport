@@ -1,6 +1,6 @@
 // GET /api/auth/callback – Discord sends the person back here after they log in.
 // Reads their roles in the Noves server and decides if they're staff.
-import { GUILD_ID, STAFF_ROLES, ALLOW_USERS } from "../../../lib/config.js";
+import { GUILD_ID, STAFF_ROLES, ALLOW_USERS, EDITOR_ROLES } from "../../../lib/config.js";
 import { cookie, getCookie, redirect, sessionCookie, signToken, SESSION_DAYS } from "../../../lib/session.js";
 
 const fail = (reason) => redirect(`/portal.html?error=${reason}`, [cookie("oauth_state", "", 0)]);
@@ -40,6 +40,7 @@ export async function onRequestGet({ request, env }) {
 
     const roles = (member?.roles || []).filter((id) => STAFF_ROLES[id]).map((id) => STAFF_ROLES[id]);
     const staff = roles.length > 0 || ALLOW_USERS.includes(user.id);
+    const editor = (member?.roles || []).some((id) => EDITOR_ROLES.includes(id));
     const profile = {
       id: user.id,
       name: member?.nick || user.global_name || user.username,
@@ -47,6 +48,7 @@ export async function onRequestGet({ request, env }) {
       avatar: user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128` : null,
       roles,
       staff,
+      editor,
       inServer: !!member,
     };
 

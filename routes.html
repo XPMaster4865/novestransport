@@ -35,7 +35,7 @@
   <div class="wrap">
     <p class="back"><a href="index.html">← Back to home</a></p>
     <h2>Our <span>routes</span></h2>
-    <div class="routes">
+    <div class="routes" id="routes-list">
       <div class="row route"><div class="key">2</div><p>Fairfield Halls – West Croydon</p></div>
       <div class="row route"><div class="key">4</div><p>Mitcham Common – Beddington</p></div>
       <div class="row route"><div class="key">5</div><p>Coombe Road – West Croydon</p></div>
@@ -75,5 +75,6 @@
 </footer>
 
 <script>document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));</script>
+<script src="content.js"></script>
 </body>
 </html>

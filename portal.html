@@ -77,6 +77,61 @@
         </form>
       </div>
 
+      <!-- Website editing: Owner, Co-Owner and Website Builder only -->
+      <div id="editor" class="hidden">
+        <div class="card">
+          <h3>About us</h3>
+          <div class="form">
+            <label>Text on the home page – leave an empty line between paragraphs
+              <textarea id="about-input" rows="8"></textarea>
+            </label>
+            <button class="btn" type="button" data-save="about">Save About us</button>
+            <div class="msg" id="about-msg"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Staff</h3>
+          <p style="font-size:.85rem;margin-bottom:12px">Add people to each role with their display name and Discord username.</p>
+          <div class="ed-list" id="staff-ed" style="max-height:none"></div>
+          <div class="ed-actions">
+            <button class="btn outline" type="button" id="role-add">+ Add role</button>
+            <button class="btn" type="button" data-save="staff">Save staff</button>
+          </div>
+          <div class="msg" id="staff-msg"></div>
+        </div>
+
+        <div class="card">
+          <h3>Routes</h3>
+          <div class="ed-list" id="routes-ed"></div>
+          <div class="ed-actions">
+            <button class="btn outline" type="button" id="route-add">+ Add route</button>
+            <button class="btn" type="button" data-save="routes">Save routes</button>
+          </div>
+          <div class="msg" id="routes-msg"></div>
+        </div>
+
+        <div class="card">
+          <h3>Fleet</h3>
+          <div class="ed-list" id="fleet-ed"></div>
+          <div class="ed-actions">
+            <label class="btn outline">+ Add bus photos<input type="file" accept="image/*" multiple hidden id="fleet-add"></label>
+            <button class="btn" type="button" data-save="fleet">Save fleet</button>
+          </div>
+          <div class="msg" id="fleet-msg"></div>
+        </div>
+
+        <div class="card">
+          <h3>Bus photos</h3>
+          <div class="ed-list" id="photos-ed"></div>
+          <div class="ed-actions">
+            <label class="btn outline">+ Add photos<input type="file" accept="image/*" multiple hidden id="photos-add"></label>
+            <button class="btn" type="button" data-save="photos">Save photos</button>
+          </div>
+          <div class="msg" id="photos-msg"></div>
+        </div>
+      </div>
+
       <div class="card">
         <h3>Members who have logged in</h3>
         <div style="overflow-x:auto">
@@ -162,6 +217,148 @@
     fetch('api/funds').then(r => r.json()).then(d => { if (typeof d.amount === 'number') $('funds-amount').value = d.amount; });
     fetch('api/dotw').then(r => r.json()).then(d => { if (d.name) { $('dotw-name').value = d.name; $('dotw-note').value = d.note || ''; } });
     loadMembers();
+    if (me.editor) startEditor();
+  }
+
+  // ---------- Website editor (Owner, Co-Owner, Website Builder) ----------
+  let content = null;
+  const CROPS = [['garage', 'Game garage screenshot – zoom in on bus'], ['garage-tall', 'Game garage screenshot – double decker'], ['none', 'Normal photo – show whole picture']];
+
+  function make(tag, props = {}, kids = []) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'text') e.textContent = v;
+      else if (k === 'value') e.value = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const kid of kids) e.append(kid);
+    return e;
+  }
+  const moveBtns = (list, i, redraw) => [
+    make('button', { type: 'button', class: 'ed-btn', title: 'Move up', text: '↑', onclick: () => { if (i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; redraw(); } } }),
+    make('button', { type: 'button', class: 'ed-btn', title: 'Move down', text: '↓', onclick: () => { if (i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; redraw(); } } }),
+    make('button', { type: 'button', class: 'ed-btn del', title: 'Remove', text: '✕', onclick: () => { list.splice(i, 1); redraw(); } }),
+  ];
+
+  function drawRoutes() {
+    const box = $('routes-ed');
+    box.replaceChildren(...content.routes.map((r, i) => make('div', { class: 'ed-row route-row' }, [
+      make('input', { value: r.num, placeholder: 'No.', maxlength: 12, 'aria-label': 'Route number', oninput: e => r.num = e.target.value }),
+      make('input', { value: r.from, placeholder: 'From', maxlength: 80, 'aria-label': 'From', oninput: e => r.from = e.target.value }),
+      make('input', { value: r.to, placeholder: 'To', maxlength: 80, 'aria-label': 'To', oninput: e => r.to = e.target.value }),
+      ...moveBtns(content.routes, i, drawRoutes),
+    ])));
+  }
+
+  function drawStaff() {
+    $('staff-ed').replaceChildren(...content.staff.map((r, i) => make('div', { class: 'ed-role' }, [
+      make('div', { class: 'ed-row' }, [
+        make('input', { value: r.role, placeholder: 'Role, e.g. Mod', maxlength: 40, class: 'ed-role-name', 'aria-label': 'Role', oninput: e => r.role = e.target.value }),
+        make('input', { value: r.group, placeholder: 'Group, e.g. Senior staff', maxlength: 40, 'aria-label': 'Group', oninput: e => r.group = e.target.value }),
+        ...moveBtns(content.staff, i, drawStaff),
+      ]),
+      make('input', { value: r.desc, placeholder: 'What this role does', maxlength: 300, class: 'ed-desc', 'aria-label': 'Description', oninput: e => r.desc = e.target.value }),
+      ...r.people.map((p, j) => make('div', { class: 'ed-row ed-person' }, [
+        make('input', { value: p.name, placeholder: 'Display name', maxlength: 40, 'aria-label': 'Display name', oninput: e => p.name = e.target.value }),
+        make('input', { value: p.user, placeholder: 'Discord username', maxlength: 40, 'aria-label': 'Discord username', oninput: e => p.user = e.target.value }),
+        make('button', { type: 'button', class: 'ed-btn del', title: 'Remove person', text: '✕', onclick: () => { r.people.splice(j, 1); drawStaff(); } }),
+      ])),
+      make('button', { type: 'button', class: 'ed-link', text: '+ Add person', onclick: () => {
+        r.people.push({ name: '', user: '' });
+        drawStaff();
+        $('staff-ed').children[i].querySelectorAll('.ed-person input')[r.people.length * 2 - 2].focus();
+      } }),
+    ])));
+  }
+
+  function drawFleet() {
+    $('fleet-ed').replaceChildren(...content.fleet.map((b, i) => make('div', { class: 'ed-row photo-row' }, [
+      make('img', { src: b.src, alt: '', class: 'ed-thumb' }),
+      make('div', { class: 'ed-fields' }, [
+        make('input', { value: b.name, placeholder: 'Bus name, e.g. Enviro400 MMC', maxlength: 60, 'aria-label': 'Bus name', oninput: e => b.name = e.target.value }),
+        make('select', { 'aria-label': 'Photo type', onchange: e => b.crop = e.target.value },
+          CROPS.map(([v, t]) => { const o = make('option', { value: v, text: t }); o.selected = b.crop === v; return o; })),
+      ]),
+      ...moveBtns(content.fleet, i, drawFleet),
+    ])));
+  }
+
+  function drawPhotos() {
+    $('photos-ed').replaceChildren(...content.photos.map((p, i) => make('div', { class: 'ed-row photo-row' }, [
+      make('img', { src: p.src, alt: '', class: 'ed-thumb' }),
+      make('div', { class: 'ed-fields' }, [
+        make('input', { value: p.caption, placeholder: 'Caption (optional)', maxlength: 80, 'aria-label': 'Caption', oninput: e => p.caption = e.target.value }),
+      ]),
+      ...moveBtns(content.photos, i, drawPhotos),
+    ])));
+  }
+
+  // Shrinks a photo in the browser (max 1600px wide, WebP or JPG) and uploads it.
+  async function upload(file) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / bmp.width);
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.85));
+    if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    const r = await fetch('api/upload', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Upload failed');
+    return d.src;
+  }
+
+  async function addFiles(input, section) {
+    const files = [...input.files];
+    input.value = '';
+    const msg = $(section + '-msg');
+    for (const [n, f] of files.entries()) {
+      say(msg, `Uploading ${n + 1} of ${files.length}…`, true);
+      try {
+        const src = await upload(f);
+        if (section === 'fleet') content.fleet.push({ name: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '), src, crop: 'garage' });
+        else content.photos.push({ src, caption: '', alt: '' });
+      } catch (x) { return say(msg, `${f.name}: ${x.message}`, false); }
+    }
+    section === 'fleet' ? drawFleet() : drawPhotos();
+    say(msg, `Added ${files.length} – check the names, then press Save`, true);
+  }
+
+  async function saveSection(section) {
+    const msg = $(section + '-msg');
+    const data = section === 'about'
+      ? $('about-input').value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean)
+      : content[section];
+    try {
+      const d = await post('api/content', { section, data });
+      content[section] = d.data;
+      if (section === 'routes') drawRoutes();
+      if (section === 'fleet') drawFleet();
+      if (section === 'photos') drawPhotos();
+      if (section === 'staff') drawStaff();
+      say(msg, 'Saved – the website is updated', true);
+    } catch (x) { say(msg, x.message, false); }
+  }
+
+  async function startEditor() {
+    content = await (await fetch('api/content')).json();
+    $('about-input').value = content.about.join('\n\n');
+    drawStaff(); drawRoutes(); drawFleet(); drawPhotos();
+    $('role-add').addEventListener('click', () => {
+      content.staff.push({ group: content.staff.at(-1)?.group || 'Staff', role: '', desc: '', people: [] });
+      drawStaff();
+      $('staff-ed').lastElementChild.querySelector('input').focus();
+    });
+    $('route-add').addEventListener('click', () => {
+      content.routes.push({ num: '', from: '', to: '' });
+      drawRoutes();
+      $('routes-ed').lastElementChild.querySelector('input').focus();
+    });
+    $('fleet-add').addEventListener('change', e => addFiles(e.target, 'fleet'));
+    $('photos-add').addEventListener('change', e => addFiles(e.target, 'photos'));
+    document.querySelectorAll('[data-save]').forEach(b => b.addEventListener('click', () => saveSection(b.dataset.save)));
+    $('editor').classList.remove('hidden');
   }
 
   $('funds-form').addEventListener('submit', async e => {
