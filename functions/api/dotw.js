@@ -13,6 +13,7 @@ export async function onRequestPost({ request, env }) {
   if (session instanceof Response) return session;
 
   const body = await readJson(request);
+  if (!body) return json({ error: "Bad request" }, 400);
   const name = String(body?.name ?? "").trim().slice(0, 60);
   const note = String(body?.note ?? "").trim().slice(0, 300);
 

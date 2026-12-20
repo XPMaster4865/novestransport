@@ -67,6 +67,21 @@
       </div>
 
       <div class="card">
+        <h3>Next bus we're saving for</h3>
+        <form class="form" id="goal-form">
+          <label>Bus name
+            <input id="goal-bus" maxlength="60" placeholder="e.g. E400 MMC – leave empty to hide">
+          </label>
+          <label>Price in credits
+            <input type="number" id="goal-target" min="1" step="1" placeholder="e.g. 75000">
+          </label>
+          <p class="msg" id="goal-preview" style="color:var(--muted)"></p>
+          <button class="btn" type="submit">Save goal</button>
+          <div class="msg" id="goal-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
         <h3>Driver of the week</h3>
         <form class="form" id="dotw-form">
           <label>Driver's name
@@ -228,8 +243,9 @@
     }
     show('staff');
 
-    fetch('api/funds').then(r => r.json()).then(d => { if (typeof d.amount === 'number') $('funds-amount').value = d.amount; });
-    fetch('api/dotw').then(r => r.json()).then(d => { if (d.name) { $('dotw-name').value = d.name; $('dotw-note').value = d.note || ''; } });
+    fetch('api/funds').then(r => r.json()).then(d => { if (typeof d.amount === 'number') { $('funds-amount').value = d.amount; goalPreview(); } });
+    fetch('api/goal').then(r => r.json()).then(d => { if (d.bus) { $('goal-bus').value = d.bus; $('goal-target').value = d.target; goalPreview(); } });
+        fetch('api/dotw').then(r => r.json()).then(d => { if (d.name) { $('dotw-name').value = d.name; $('dotw-note').value = d.note || ''; } });
     loadMembers();
     if (me.editor) startEditor();
   }
@@ -410,6 +426,24 @@
       const d = await post('api/funds', { amount: Number($('funds-amount').value) });
       say($('funds-msg'), `Saved – ${d.amount.toLocaleString('en-GB')} credits`, true);
     } catch (x) { say($('funds-msg'), x.message, false); }
+  });
+
+  // Shows how far away the goal is, using the balance in the funds box.
+  function goalPreview() {
+    const funds = Number($('funds-amount').value) || 0, target = Number($('goal-target').value) || 0;
+    const bus = $('goal-bus').value.trim();
+    $('goal-preview').textContent = bus && target
+      ? (target > funds ? `The site will show: ${(target - funds).toLocaleString('en-GB')} credits away from ${bus}` : `The site will show: we have enough for ${bus}!`)
+      : '';
+  }
+  ['goal-bus', 'goal-target', 'funds-amount'].forEach(id => $(id).addEventListener('input', goalPreview));
+
+  $('goal-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const d = await post('api/goal', { bus: $('goal-bus').value, target: Number($('goal-target').value) });
+      say($('goal-msg'), d.cleared ? 'Cleared – the goal is hidden on the site' : `Saved – saving for ${d.bus}`, true);
+    } catch (x) { say($('goal-msg'), x.message, false); }
   });
 
   $('dotw-form').addEventListener('submit', async e => {
